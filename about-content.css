@@ -1,0 +1,69 @@
+/* Phase 2 — Page 02 only. Coordinates refer to the usable content area below the fixed nav. */
+#about{position:relative;overflow:hidden;isolation:auto;color:#f3faff;font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;}
+#about .gbr-about-layout{position:absolute;inset:88px 0 24px;pointer-events:none;z-index:9;}
+#about .gbr-about-item{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);height:calc(var(--h)*1%);margin:0;transform:translate(-50%,-50%);}
+#about [data-about-item=exterior]{--x:18;--y:23;--w:27;--h:40;--duration:6.4s;--delay:-1.1s}
+#about [data-about-item=beach]{--x:82;--y:77;--w:27;--h:40;--duration:7.1s;--delay:-3.2s}
+#about [data-about-item=lifestyle]{--x:18;--y:77;--w:27;--h:40;--duration:8.3s;--delay:-5s}
+#about [data-about-item=heading]{--x:51;--y:11;--w:35;--h:13;}
+#about [data-about-item=copy]{--x:50;--y:52;--w:32;--h:35;--duration:8s;--delay:-2s;}
+#about [data-about-item=villas]{--x:83;--y:28;--w:19;--h:8;}
+#about [data-about-item=activities]{--x:83;--y:15;--w:19;--h:8;}
+#about .gbr-about-heading{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:var(--about-enter,1);}
+#about .gbr-about-heading p{margin:0 0 6px;color:#22D3EE;font-size:clamp(10px,1vw,13px);letter-spacing:.2em;font-weight:700;}
+#about .gbr-about-heading h2{margin:0;font:700 clamp(24px,3vw,48px)/1.03 Georgia,serif;letter-spacing:-.035em;text-wrap:balance;}
+#about .gbr-about-float{width:100%;height:100%;transform:translate3d(var(--about-x,0px),var(--about-y,0px),0);perspective:1100px;}
+#about .gbr-about-surface{position:relative;width:100%;height:100%;overflow:hidden;border-radius:20px;border:1px solid #22D3EE50;box-shadow:0 16px 36px #0005;background:#0b1c2b;transform:rotateX(var(--about-rx,0deg)) rotateY(var(--about-ry,0deg));pointer-events:auto;}
+#about .gbr-about-photo .gbr-about-surface{animation:gbr-about-float var(--duration) ease-in-out infinite;animation-delay:var(--delay);animation-play-state:paused;}
+#about .gbr-about-layout[data-active=true] .gbr-about-photo .gbr-about-surface{animation-play-state:running;}
+@keyframes gbr-about-float{0%,100%{translate:0 3px}50%{translate:0 -4px}}
+#about .gbr-about-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 47%;transform:scale(1.045) translate3d(var(--about-photo-x,0px),var(--about-photo-y,0px),0);}
+#about .gbr-about-photo figcaption{position:absolute;inset:auto 0 0;padding:18px 14px 11px;background:linear-gradient(transparent,#040D1AE6);font-size:11px;font-weight:700;letter-spacing:.05em;color:#fff;}
+#about .gbr-about-surface::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse at var(--about-gx,50%) var(--about-gy,50%),#22d3ee44,transparent 62%),radial-gradient(ellipse at calc(100% - var(--about-gx,50%)) calc(100% - var(--about-gy,50%)),#ea580c30,transparent 57%);opacity:var(--about-glare,0);}
+#about .gbr-about-copy .gbr-about-surface{display:flex;flex-direction:column;justify-content:center;gap:.8em;padding:clamp(12px,1.5vw,24px);background:linear-gradient(150deg,#15364bd9,#071524db);backdrop-filter:blur(10px);font-size:clamp(12px,1.12vw,17px);line-height:1.47;}
+#about .gbr-about-copy p{margin:0;color:#e5f2f6;}
+#about .gbr-about-copy strong{color:#fff;font-weight:740;}
+#about .gbr-about-action{display:flex;justify-content:center;align-items:center;pointer-events:none;}
+#about .gbr-about-action a{width:100%;max-width:270px;min-height:40px;min-width:0;white-space:normal;text-align:center;}
+#about [data-about-item=villas] a{background:#EA580C;color:white;border-color:#ffb18a;}
+#about [data-about-item=activities] a{background:#040D1Adb;color:white;border-color:#22D3EE88;}
+#about .gbr-about-action a:hover{filter:brightness(1.15)}
+@media(min-width:761px) and (max-height:760px){#about .gbr-about-layout{inset:76px 0 16px}#about .gbr-about-copy .gbr-about-surface{font-size:clamp(11px,1.02vw,15px);padding:12px;gap:.5em;line-height:1.33}#about .gbr-about-heading h2{font-size:clamp(22px,2.6vw,40px)}}
+@media(max-width:760px){
+ #about .gbr-about-layout{inset:86px 16px 14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto minmax(60px,1fr) auto auto;gap:12px 8px;align-content:start;}
+ #about .gbr-about-item{position:relative;inset:auto;width:100%;height:auto;transform:none;min-width:0;}
+ #about .gbr-about-heading{grid-column:1/-1;grid-row:1;align-self:start;}
+ #about .gbr-about-heading h2{font-size:clamp(26px,7vw,36px)}
+ #about .gbr-about-heading p{font-size:9px;margin-bottom:5px;}
+ #about .gbr-about-photo{grid-row:2;min-height:0;max-height:180px;align-self:stretch;}
+ #about [data-about-item=exterior]{grid-column:1}#about [data-about-item=beach]{grid-column:2}#about [data-about-item=lifestyle]{grid-column:3}
+ #about .gbr-about-photo .gbr-about-surface{border-radius:12px;}
+ #about .gbr-about-photo figcaption{font-size:9px;padding:10px 5px 6px;line-height:1.15;letter-spacing:0;}
+ #about .gbr-about-copy{grid-column:1/-1;grid-row:3;}
+ #about .gbr-about-copy .gbr-about-surface{padding:14px;font-size:clamp(12px,3.6vw,15px);line-height:1.42;gap:.65em;border-radius:17px;}
+ #about .gbr-about-action{grid-row:4;}
+ #about [data-about-item=villas]{grid-column:1/3;justify-self:start;width:74%;}#about [data-about-item=activities]{grid-column:2/4;justify-self:end;width:74%;}
+ #about .gbr-about-action a{max-width:none;min-height:44px;font-size:11px;padding:8px;}
+}
+@media(max-width:760px) and (max-height:650px){#about .gbr-about-layout{inset:76px 12px 10px;gap:7px 6px;}#about .gbr-about-copy .gbr-about-surface{padding:9px;font-size:12px;line-height:1.32;gap:.45em;}#about .gbr-about-heading h2{font-size:24px;}#about .gbr-about-action a{min-height:38px;}}
+@media(max-height:550px) and (min-width:761px){#about .gbr-about-layout{inset:58px 18px 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2.7fr);grid-template-rows:auto minmax(0,1fr) auto;gap:7px;}#about .gbr-about-item{position:relative;inset:auto;width:auto;height:auto;transform:none;}#about .gbr-about-heading{grid-column:1/-1;grid-row:1;}#about .gbr-about-heading p{font-size:9px;margin-bottom:2px;}#about .gbr-about-heading h2{font-size:25px;}#about .gbr-about-photo{grid-row:2;min-height:0;}#about [data-about-item=exterior]{grid-column:1}#about [data-about-item=beach]{grid-column:2}#about [data-about-item=lifestyle]{grid-column:3}#about .gbr-about-copy{grid-column:4;grid-row:2;}#about .gbr-about-copy .gbr-about-surface{font-size:11px;line-height:1.25;padding:8px;gap:5px;overflow:auto;justify-content:flex-start;}#about .gbr-about-action{grid-row:3;}#about [data-about-item=villas]{grid-column:2/4}#about [data-about-item=activities]{grid-column:4}#about .gbr-about-action a{min-height:32px;padding:5px;font-size:11px;}#about .gbr-about-photo figcaption{font-size:9px;padding:8px 5px 4px;}}
+@media(prefers-reduced-motion:reduce){#about .gbr-about-heading{opacity:1!important}#about .gbr-about-float,#about .gbr-about-surface,#about .gbr-about-photo img{transform:none!important;animation:none!important}#about .gbr-about-surface::after{opacity:0!important}}
+
+/* Page 02 photo buttons and detail dialog. */
+#about .gbr-about-photo figcaption{display:flex;align-items:center;justify-content:space-between;gap:5px;z-index:1;pointer-events:none;text-wrap:balance;}
+#about .gbr-about-open{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:transparent;cursor:pointer;z-index:2;touch-action:pan-y;}
+#about .gbr-about-open:focus-visible{outline:3px solid #22D3EE;outline-offset:-5px;border-radius:inherit;}
+#about [data-about-item=lifestyle] img{object-position:52% 64%;}
+#gbr-about-detail{box-sizing:border-box;width:min(900px,92vw);max-width:92vw;max-height:88vh;max-height:88dvh;overflow:auto;margin:auto;padding:0;color:#effbff;background:#0c2031;border:1px solid #22d3ee66;border-radius:22px;box-shadow:0 26px 100px #000a;font-family:system-ui,sans-serif;}
+#gbr-about-detail::backdrop{background:#040d1ad9;backdrop-filter:blur(7px);}
+#gbr-about-detail .gbr-about-detail-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative;min-height:350px;}
+#gbr-about-detail .gbr-about-detail-media{background:#040d1a;display:grid;place-items:center;min-height:0;}
+#gbr-about-detail .gbr-about-detail-media img{display:block;width:100%;height:100%;max-height:72vh;object-fit:contain;}
+#gbr-about-detail .gbr-about-detail-text{padding:48px 30px 35px;align-self:center;}
+#gbr-about-detail .gbr-about-detail-kicker{font-size:11px;letter-spacing:.16em;color:#22d3ee;font-weight:700;}
+#gbr-about-detail h2{font:700 clamp(24px,3vw,40px)/1.1 Georgia,serif;margin:12px 0 18px;color:#fff;}
+#gbr-about-detail .gbr-about-detail-description{line-height:1.65;color:#dbeaf1;font-size:16px;}
+#gbr-about-detail .gbr-about-detail-link{display:inline-flex;margin-top:14px;min-height:44px;align-items:center;padding:10px 18px;background:#EA580C;border-radius:999px;text-decoration:none;color:#fff;font-weight:700;font-size:14px;}
+#gbr-about-detail .gbr-about-close{position:absolute;right:12px;top:12px;z-index:1;border:1px solid #22d3ee66;color:white;background:#040d1a;border-radius:50%;width:44px;height:44px;font:28px/1 system-ui;cursor:pointer;}
+#gbr-about-detail :focus-visible{outline:2px solid #22d3ee;outline-offset:3px;}
+@media(max-width:760px){#gbr-about-detail .gbr-about-detail-shell{grid-template-columns:1fr;min-height:0;}#gbr-about-detail .gbr-about-detail-media img{max-height:42vh;}#gbr-about-detail .gbr-about-detail-text{padding:20px;}#gbr-about-detail .gbr-about-detail-description{font-size:14px;line-height:1.5;}#about .gbr-about-photo figcaption span{display:none;}}

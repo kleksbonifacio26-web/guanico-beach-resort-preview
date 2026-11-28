@@ -1,0 +1,31 @@
+/* Content page 01 only. Preserve all original visual and scroll modules. */
+.gbr-home-zone{position:relative;--home-gap:clamp(20px,4vw,64px);--hero-half:min(240px,37vw,36vh)}
+.gbr-home-zone .gbr-home-copy{left:var(--home-gap);bottom:clamp(28px,9vh,100px);width:min(365px,calc(50vw - var(--hero-half) - var(--home-gap) - 16px));max-width:none;right:auto}
+.gbr-home-zone .gbr-home-copy::before{inset:-16px -14px;background:radial-gradient(ellipse at 25% 65%,#040D1Aef, #040D1Ab8 45%,transparent 94%)}
+.gbr-home-zone .gbr-home-copy h1{font-size:clamp(29px,4vw,60px);line-height:1.02;margin:0 0 8px;max-width:none;letter-spacing:-.055em}
+.gbr-home-zone .gbr-home-copy .gbr-kinetic-kicker{font-size:9px;letter-spacing:.13em;margin-bottom:9px;line-height:1.45}
+.gbr-home-zone .gbr-home-copy .gbr-home-tagline{font-weight:680;font-size:clamp(16px,1.7vw,23px);margin:0 0 7px;max-width:none;color:#d7f8fb}
+.gbr-home-zone .gbr-home-copy .gbr-home-intro{font-size:clamp(12px,1.12vw,16px);max-width:36ch;margin:0 0 14px;line-height:1.45}
+.gbr-home-zone .gbr-kinetic-actions{gap:8px}
+.gbr-home-zone .gbr-kinetic-cta{min-height:42px;padding:8px 13px}
+.gbr-home-film{position:absolute;right:var(--home-gap);bottom:clamp(28px,9vh,100px);z-index:11;width:min(220px,calc(50vw - var(--hero-half) - var(--home-gap) - 16px));padding:7px;text-align:left;pointer-events:auto;cursor:pointer;color:#effdff;border:1px solid #c3f1f35c;border-radius:17px;background:#040D1Ade;box-shadow:0 10px 30px #061a25a0;font:600 13px/1.4 system-ui;overflow:hidden}
+.gbr-home-film img{display:block;width:100%;height:clamp(65px,10vw,145px);object-fit:cover;border-radius:11px}
+.gbr-home-film-play{position:absolute;top:22%;left:50%;translate:-50% 0;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#040D1Abb;border:1px solid #d7f8fb;color:#fff}
+.gbr-home-film-label{display:block;padding:8px 4px 3px}.gbr-home-film-label small{display:block;color:#a9e0e7;font-size:8px;letter-spacing:.12em}
+.gbr-home-film:hover{border-color:#22D3EE}.gbr-home-film:focus-visible,.gbr-home-film-compact:focus-visible{outline:2px solid white;outline-offset:3px}
+.gbr-home-film-compact{display:none;pointer-events:auto;color:#e8f9fa;border:0;background:none;padding:7px 0;font:600 11px system-ui;cursor:pointer;text-align:left}
+.gbr-home-dialog{width:min(94vw,480px);max-height:92vh;padding:12px;border:1px solid #b7e9ef77;border-radius:18px;color:#effdff;background:#040D1A;font:14px system-ui;pointer-events:auto;overflow:auto}
+.gbr-home-dialog::backdrop{background:#071923eb}.gbr-home-dialog video{display:block;width:100%;height:min(67vh,600px);object-fit:contain;background:#071923;border-radius:12px}.gbr-home-dialog__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}.gbr-home-dialog__head button{border:1px solid #b7e9ef66;border-radius:20px;background:#0C3B5E;color:white;min-height:36px;padding:5px 13px;cursor:pointer}
+@media(max-width:1099px) and (min-height:551px){.gbr-home-zone .gbr-home-copy{left:clamp(15px,5vw,45px);right:clamp(15px,5vw,45px);width:auto;bottom:clamp(14px,3.5vh,38px);max-width:540px}.gbr-home-zone .gbr-home-copy h1{font-size:clamp(29px,6vw,45px)}.gbr-home-zone .gbr-home-copy .gbr-home-tagline{font-size:17px}.gbr-home-film{display:none}.gbr-home-film-compact{display:block}}
+@media(max-width:760px){.gbr-home-zone{--hero-half:min(150px,37vw,36vh)}.gbr-home-zone .gbr-home-copy h1{font-size:clamp(27px,7.5vw,39px)}.gbr-home-zone .gbr-home-copy .gbr-home-intro{font-size:13px;line-height:1.35;margin-bottom:9px}.gbr-home-zone .gbr-home-copy .gbr-kinetic-kicker{font-size:8px;margin-bottom:5px}.gbr-home-zone .gbr-kinetic-cta{min-height:38px;font-size:11px}.gbr-home-zone .gbr-home-copy .gbr-home-tagline{margin-bottom:5px}}
+@media(max-width:760px) and (max-height:690px){.gbr-home-zone .gbr-home-copy{bottom:8px;left:13px;right:13px;width:auto;max-width:none}.gbr-home-zone .gbr-home-copy h1{font-size:25px;margin-bottom:3px}.gbr-home-zone .gbr-home-copy .gbr-home-tagline{font-size:13px;margin-bottom:3px}.gbr-home-zone .gbr-home-copy .gbr-home-intro{font-size:11px;margin-bottom:6px;max-width:none}.gbr-home-zone .gbr-kinetic-cta{min-height:34px;padding:6px 10px}.gbr-home-film-compact{padding:4px 0;font-size:10px}}
+@media(max-height:550px) and (min-width:650px){.gbr-home-zone{--home-gap:18px}.gbr-home-zone .gbr-home-copy{bottom:13px}.gbr-home-zone .gbr-home-copy h1{font-size:clamp(22px,3.1vw,34px)}.gbr-home-zone .gbr-home-copy .gbr-home-tagline{font-size:13px}.gbr-home-zone .gbr-home-copy .gbr-home-intro{font-size:11px;margin-bottom:7px}.gbr-home-zone .gbr-kinetic-cta{min-height:33px;font-size:10px;padding:6px 10px}.gbr-home-film{bottom:13px}.gbr-home-film img{height:75px}}
+@media(prefers-reduced-motion:reduce){.gbr-home-film,.gbr-home-film-compact{transition:none}}
+/* Compact low-height phone: reserve the full central turtle plane. */
+@media(max-width:380px) and (max-height:690px){
+ .gbr-home-zone .gbr-home-copy .gbr-home-tagline{display:none}
+ .gbr-home-zone .gbr-home-copy h1{font-size:23px;margin-bottom:3px;line-height:1}
+ .gbr-home-zone .gbr-home-copy .gbr-kinetic-kicker{margin-bottom:3px}
+ .gbr-home-zone .gbr-home-copy .gbr-home-intro{font-size:11px;line-height:1.25;margin-bottom:5px}
+ .gbr-home-film-compact{padding:3px 0 0;line-height:1.1}
+}

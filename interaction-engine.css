@@ -1,0 +1,18 @@
+/* Angle-responsive spectral foil. Each highlight is local; no new layout transform. */
+.gbr-gallery .gbr-gallery__frame::after {
+  background:radial-gradient(ellipse at var(--show-gx,50%) var(--show-gy,30%),#f4ffff70 0%,#22D3EE56 18%,transparent 52%),
+    linear-gradient(var(--foil-angle,125deg),transparent 15%,#22D3EE18 31%,#6ee7e948 40%,#c7b7ff55 47%,#ffe7a555 52%,#EA580C48 58%,transparent 76%),
+    radial-gradient(ellipse at calc(100% - var(--show-gx,50%)) calc(100% - var(--show-gy,30%)),#EA580C38,transparent 55%);
+  opacity:calc(var(--show-glare,0) * .78); mix-blend-mode:screen; transition:none; pointer-events:none;
+}
+.gbr-inner-glare {
+  background:radial-gradient(ellipse at var(--glare-x,50%) var(--glare-y,20%),#eaffff55,#22D3EE38 22%,transparent 56%),
+    linear-gradient(var(--foil-angle,125deg),transparent 20%,#22D3EE1c 32%,#bdacf833 44%,#fce7a733 51%,#EA580C33 61%,transparent 76%);
+  mix-blend-mode:screen; pointer-events:none;
+}
+[data-magnetic=true]{translate:var(--mag-x,0px) var(--mag-y,0px)}
+.gbr-gallery__viewer-media{touch-action:pan-y;cursor:grab;user-select:none}
+.gbr-gallery__viewer-media:active{cursor:grabbing}
+.gbr-gallery__viewer-media img{pointer-events:none;user-select:none;-webkit-user-drag:none}
+.gbr-gallery__viewer button:focus-visible,.gbr-gallery__controls button:focus-visible,[data-magnetic=true]:focus-visible{outline:2px solid #effdff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.gbr-gallery .gbr-gallery__frame::after,.gbr-inner-glare{opacity:0!important}[data-magnetic=true]{translate:none!important}}

@@ -1,0 +1,9 @@
+/* Material 11: compose with legacy transforms; never target interactive surfaces. */
+[data-gbr-camera-layer] {
+  translate: var(--camera-x, 0px) var(--camera-y, 0px);
+  scale: var(--camera-scale, 1);
+  transform-origin: 50% 50%;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-gbr-camera-layer] { translate: none; scale: none; }
+}

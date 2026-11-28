@@ -1,0 +1,11 @@
+/* Material 04 — independently composited, decorative marine life. */
+.marine-field{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden;isolation:isolate;contain:layout paint;perspective:1200px}
+.marine-caustics{position:absolute;inset:-15%;opacity:0;will-change:transform,opacity;mask-image:linear-gradient(180deg,#000 0%,#0009 30%,transparent 85%);mix-blend-mode:screen}
+.marine-caustics svg{width:100%;height:100%;display:block}
+.marine-current{position:absolute;inset:-15%;opacity:0;will-change:transform,opacity;background:repeating-linear-gradient(167deg,transparent 0%,transparent 8%,#22D3EE0b 10%,transparent 14%,transparent 20%);mask-image:radial-gradient(ellipse at 50% 30%,#000 0%,transparent 78%)}
+.marine-jelly{position:absolute;left:0;top:0;width:var(--j-size,140px);height:calc(var(--j-size,140px) * 1.45);opacity:0;will-change:transform,opacity;filter:drop-shadow(0 0 9px #22D3EE33)}
+.marine-jelly svg{display:block;width:100%;height:100%;overflow:visible}
+.marine-jelly__bell{transform-box:fill-box;transform-origin:50% 85%;will-change:transform}
+.marine-jelly__tentacle{fill:none;stroke-linecap:round;stroke-width:1.4}
+.marine-plankton{position:absolute;left:0;top:0;width:var(--dot,2px);height:var(--dot,2px);border-radius:50%;background:#b9f1f2;box-shadow:0 0 5px #22D3EE;opacity:0;will-change:transform,opacity}
+@media(prefers-reduced-motion:reduce){.marine-jelly,.marine-current,.marine-caustics,.marine-plankton{will-change:auto}}

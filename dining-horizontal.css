@@ -1,0 +1,26 @@
+/* Isolated Page 05 horizontal food gallery; other zones retain their approved layout. */
+.gbr-dining-horizontal .gbr-gallery__heading{left:clamp(18px,5vw,80px);top:max(92px,12%);transform:translate3d(0,var(--dining-pin,0px),0);text-align:left;max-width:68%;width:auto;}
+.gbr-dining-horizontal .gbr-gallery__deck{position:absolute;inset:26% 29% 18% 4%;display:flex;flex-flow:row nowrap;align-items:stretch;gap:clamp(16px,2vw,32px);padding:24px 22px 30px;overflow-x:auto;overflow-y:hidden;scroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#77c6d6aa #040D1A44;pointer-events:auto;overscroll-behavior-x:contain;touch-action:pan-x pan-y;transform:translate3d(0,var(--dining-pin,0px),0);perspective:1100px;}
+.gbr-dining-horizontal .gbr-gallery__deck::-webkit-scrollbar{height:5px}.gbr-dining-horizontal .gbr-gallery__deck::-webkit-scrollbar-thumb{background:#77c6d699;border-radius:9px}
+.gbr-dining-horizontal .gbr-gallery__card{position:relative;flex:0 0 clamp(220px,25vw,420px);left:auto;top:auto;width:auto;height:auto;min-width:0;min-height:0;margin:0!important;transform:translate3d(0,0,0);z-index:2;perspective:1100px}
+.gbr-dining-horizontal .gbr-gallery__frame{border-radius:22px;touch-action:pan-x pan-y;}
+.gbr-dining-horizontal .gbr-gallery__mask{clip-path:none!important;inset:5px;border-radius:17px}
+.gbr-dining-horizontal .gbr-gallery__mask img{object-fit:cover;transform:translate3d(var(--show-photo-x,0px),var(--show-photo-y,0px),0) scale(1.12)}
+.gbr-dining-horizontal .gbr-gallery__caption{bottom:22px;left:15px;right:15px;font-size:clamp(12px,1.4vw,18px)}
+.gbr-dining-horizontal .gbr-gallery__controls{left:4%;bottom:10%;transform:translate3d(0,var(--dining-pin,0px),0);gap:9px;max-width:92%;}
+.gbr-dining-horizontal .gbr-gallery__controls span{display:inline!important;font-size:11px;letter-spacing:.05em;}
+.gbr-dining-horizontal .gbr-gallery__controls .gbr-film__launcher{display:inline-flex;align-items:center;justify-content:center}
+.gbr-dining-horizontal-zone .gbr-film{display:none!important}
+@media(max-width:760px),(max-height:550px){
+.gbr-dining-horizontal .gbr-gallery__heading{top:max(87px,11%);left:6%;max-width:63%}
+.gbr-dining-horizontal .gbr-gallery__deck{inset:40% 4% 16% 4%;gap:14px;padding:16px 13px 18px;}
+.gbr-dining-horizontal .gbr-gallery__card{flex-basis:min(68vw,300px)}
+.gbr-dining-horizontal .gbr-gallery__controls{left:50%;bottom:8%;transform:translate3d(-50%,var(--dining-pin,0px),0);}
+}
+@media(max-height:550px) and (min-width:650px){
+.gbr-dining-horizontal .gbr-gallery__heading{top:72px;max-width:60%;}
+.gbr-dining-horizontal .gbr-gallery__deck{inset:35% 28% 15% 4%;padding:10px 10px 12px;gap:12px;}
+.gbr-dining-horizontal .gbr-gallery__card{flex-basis:min(29vw,240px)}
+.gbr-dining-horizontal .gbr-gallery__controls{left:4%;bottom:5%;transform:translate3d(0,var(--dining-pin,0px),0)}
+}
+@media(prefers-reduced-motion:reduce){.gbr-dining-horizontal .gbr-gallery__deck,.gbr-dining-horizontal .gbr-gallery__heading{transform:none!important}.gbr-dining-horizontal .gbr-gallery__controls{--dining-pin:0px}.gbr-dining-horizontal .gbr-gallery__mask img{transform:none!important}}

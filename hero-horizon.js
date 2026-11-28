@@ -1,0 +1,8 @@
+/* Home only. GUANICO never receives a position, transform, or animation style from JS. */
+(()=>{'use strict';const home=document.getElementById('home'),el=home?.querySelector('.gbr-hero-horizon'),subtitle=home?.querySelector('.gbr-horizon-foreground'),title=el?.querySelector('.gbr-horizon-title'),clip=el?.querySelector('.gbr-horizon-title-clip');if(!home||!el||!subtitle||!title||!clip)return;
+const clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)};
+function layout(){const W=home.clientWidth*1.06,H=home.clientHeight*1.06,iw=1376,ih=768,mobile=innerWidth<=760,s=Math.max(W/iw,H/ih),dy=(H-ih*s)*(mobile?.50:.48);subtitle.style.setProperty('--horizon-subtitle-top',`${Math.min(home.clientHeight*.40,Math.max(home.clientHeight*.24,dy+286*s-home.clientHeight*.03+8))}px`);}
+function draw(){const rect=home.getBoundingClientRect();const p=clamp(-rect.top/Math.max(1,rect.height));const alpha=1-clamp(p/.40);title.style.opacity=String(alpha);title.dataset.alpha=alpha.toFixed(5);clip.dataset.alpha=alpha.toFixed(5);clip.style.visibility=alpha<=0?'hidden':'visible';const sceneAlpha=1-smooth((p-.40)/.60);el.style.opacity=String(sceneAlpha);el.style.visibility=p>=1?'hidden':'visible';el.dataset.alpha=sceneAlpha.toFixed(5);subtitle.style.opacity=String(sceneAlpha);subtitle.style.visibility=p>=1?'hidden':'visible';}
+/* Read actual physical Home scroll, not the eased seven-zone timeline. The header's own clipping is a second, independent guard. */
+addEventListener('scroll',draw,{passive:true});addEventListener('resize',()=>{layout();draw()},{passive:true});addEventListener('pageshow',draw);document.addEventListener('gbr:timeline',draw);layout();draw();
+})();

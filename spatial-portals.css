@@ -1,0 +1,4 @@
+/* Soft reversible scene wash only — all former circular transition geometry removed. */
+.spatial-portals{position:fixed;inset:0;z-index:7;pointer-events:none;overflow:hidden;contain:layout paint;isolation:isolate}
+.portal-waterwash{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,#22D3EE15,transparent 52%,#040D1A35);will-change:opacity}
+@media(prefers-reduced-motion:reduce){.portal-waterwash{will-change:auto}}

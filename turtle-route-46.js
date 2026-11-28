@@ -1,0 +1,17 @@
+/* Exact authored 46 document-space waypoints. Scroll timing is a separate mapping. */
+(()=>{'use strict';
+const points=Object.freeze([{"page":1,"x":50,"y":57,"scroll":0},{"page":1,"x":52,"y":87,"scroll":0.15},{"page":2,"x":57,"y":1,"scroll":0.28},{"page":2,"x":64,"y":17,"scroll":0.46},{"page":2,"x":72,"y":29,"scroll":0.65},{"page":2,"x":80,"y":39,"scroll":0.81},{"page":2,"x":88,"y":47,"scroll":0.97},{"page":2,"x":106,"y":60,"scroll":1.14},{"page":2,"x":100,"y":90,"scroll":1.42},{"page":3,"x":94,"y":1,"scroll":1.53},{"page":3,"x":82,"y":14,"scroll":1.65},{"page":3,"x":74,"y":23,"scroll":1.77},{"page":3,"x":62,"y":38,"scroll":1.94},{"page":3,"x":53,"y":54,"scroll":2.1},{"page":3,"x":45,"y":73,"scroll":2.28},{"page":3,"x":35,"y":95,"scroll":2.48},{"page":4,"x":29,"y":13,"scroll":2.65},{"page":4,"x":23,"y":33,"scroll":2.85},{"page":4,"x":18,"y":48,"scroll":3.0},{"page":4,"x":11,"y":57,"scroll":3.15},{"page":4,"x":-6,"y":83,"scroll":3.4},{"page":5,"x":1,"y":2,"scroll":3.66},{"page":5,"x":10,"y":9,"scroll":3.73},{"page":5,"x":24,"y":14,"scroll":3.82},{"page":5,"x":36,"y":20,"scroll":3.9},{"page":5,"x":47,"y":26,"scroll":3.98},{"page":5,"x":57,"y":32,"scroll":4.06},{"page":5,"x":70,"y":38,"scroll":4.14},{"page":5,"x":78,"y":45,"scroll":4.22},{"page":5,"x":92,"y":50,"scroll":4.3},{"page":5,"x":100,"y":53,"scroll":4.37},{"page":5,"x":106,"y":55,"scroll":4.43},{"page":6,"x":110,"y":89,"scroll":5.32},{"page":7,"x":106,"y":5,"scroll":5.45},{"page":7,"x":105,"y":26,"scroll":5.53},{"page":7,"x":99,"y":42,"scroll":5.58},{"page":7,"x":90,"y":45,"scroll":5.62},{"page":7,"x":81,"y":48,"scroll":5.66},{"page":7,"x":73,"y":34,"scroll":5.7},{"page":7,"x":67,"y":25,"scroll":5.74},{"page":7,"x":58,"y":21,"scroll":5.78},{"page":7,"x":48,"y":22,"scroll":5.82},{"page":7,"x":41,"y":34,"scroll":5.86},{"page":7,"x":38,"y":52,"scroll":5.91},{"page":7,"x":43,"y":62,"scroll":5.96},{"page":7,"x":50,"y":62,"scroll":6.0}].map(Object.freeze));
+const nodes=points.map(p=>({t:p.scroll/6,x:p.x/100,y:p.page-1+p.y/100}));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+// Shape-preserving cubic Hermite: no overshoot beyond the adjacent authored coordinates.
+function slope(i,key){const a=nodes[i-1],b=nodes[i],c=nodes[i+1];if(!a)return (c[key]-b[key])/(c.t-b.t);if(!c)return (b[key]-a[key])/(b.t-a.t);const d0=(b[key]-a[key])/(b.t-a.t),d1=(c[key]-b[key])/(c.t-b.t);if(d0*d1<=0)return 0;const h0=b.t-a.t,h1=c.t-b.t,w0=2*h1+h0,w1=h1+2*h0;return (w0+w1)/(w0/d0+w1/d1);}
+function sample(progress){const t=clamp(progress,0,1);let i=nodes.findIndex((n,j)=>j>0&&t<=n.t)-1;if(i<0)i=nodes.length-2;const a=nodes[i],b=nodes[i+1],h=b.t-a.t,u=clamp((t-a.t)/h,0,1);const u2=u*u,u3=u2*u;
+const value=k=>(2*u3-3*u2+1)*a[k]+(u3-2*u2+u)*h*slope(i,k)+(-2*u3+3*u2)*b[k]+(u3-u2)*h*slope(i+1,k);
+const deriv=k=>((6*u2-6*u)*a[k]+(3*u2-4*u+1)*h*slope(i,k)+(-6*u2+6*u)*b[k]+(3*u2-2*u)*h*slope(i+1,k))/h;
+return {x:value('x'),worldY:value('y'),dx:deriv('x'),dy:deriv('y'),segment:i+1};}
+function path(p,w,h,size,scrollHeights=6){const q=sample(p),edge=size*.72+16;let x=q.x*w;
+// The authored edge coordinates are preserved in the data; add clearance outside the visible screen only.
+if(q.x>1)x+=edge*clamp((q.x-1)/.05,0,1);if(q.x<0)x-=edge*clamp(-q.x/.05,0,1);
+const y=(q.worldY-p*scrollHeights)*h;const hidden=x+size*.72<0||x-size*.72>w||y+size*.72<0||y-size*.72>h;
+return {x,y,dx:q.dx*w,dy:q.dy*h,hidden,pass:q.segment,authoredX:q.x,worldY:q.worldY};}
+globalThis.GBRTurtleRoute=Object.freeze({points,sample,path});})();

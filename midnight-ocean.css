@@ -1,0 +1,15 @@
+/* Midnight Sapphire & Bioluminescence — visual theme only. */
+:root{--bg-abyss:#040D1A;--bg-ocean-teal:#040D1A;--mid-teal:#040D1A;--bright-cyan:#22D3EE;--accent-coral:#EA580C;}
+.stage{background:#040D1A;}
+.stage .light{background:radial-gradient(ellipse at 50% 3%,#22D3EE6e 0%,#22D3EE25 23%,transparent 65%);mix-blend-mode:screen;opacity:clamp(0,calc(1 - var(--progress,0)*5),1)!important;}
+.stage .surface{background:radial-gradient(ellipse at 50% 0%,#22D3EE22,transparent 66%);}
+.stage .surface canvas,.stage .reef canvas{visibility:hidden;}
+.stage .wave-far path{fill:#040D1A;opacity:.28;}
+.stage .wave-mid path{fill:#040D1A;opacity:.24;}
+.stage .wave-near path{fill:#040D1A;opacity:.45;}
+.stage .reef{background:transparent;mask-image:linear-gradient(to bottom,transparent 0%,#000 25%,#000 100%);}
+.stage .reefglow{background:transparent;}
+.stage .vignette{background:radial-gradient(ellipse at 50% 43%,transparent 48%,#040D1A40 100%);}
+/* Keep the warm accent readable with a dark foreground. */
+.gbr-nav .gbr-nav__book,.gbr-home-zone .gbr-kinetic-cta:not([data-secondary]),.gbr-reef-actions .gbr-reef-book{background:var(--accent-coral);color:var(--bg-abyss);border-color:#EA580C;}
+.gbr-nav .gbr-nav__book:hover,.gbr-home-zone .gbr-kinetic-cta:not([data-secondary]):hover,.gbr-reef-actions .gbr-reef-book:hover{background:#ff8040;color:var(--bg-abyss);}

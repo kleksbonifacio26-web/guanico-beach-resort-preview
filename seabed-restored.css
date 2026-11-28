@@ -1,0 +1,20 @@
+/* Page 07 only: authentic prior transparent cutouts, independent of original photographic reef. */
+.gbr-seabed-restored{position:absolute;inset:0;z-index:5;pointer-events:none;visibility:hidden;opacity:0;overflow:hidden;--seabed-zoom:1;}
+.gbr-seabed-restored .fish,.gbr-seabed-restored .coral-holder{position:absolute;transform-origin:bottom center;scale:var(--seabed-zoom);}
+.gbr-seabed-restored .fish{filter:drop-shadow(0 4px 9px #040D1A88);}
+.gbr-seabed-restored .fish img{display:block;width:100%;height:auto;}
+.gbr-seabed-restored .fish canvas{position:absolute;left:-12%;top:-12%;width:124%;height:124%;pointer-events:none;visibility:hidden;}
+.gbr-seabed-restored .fish.tail-ready canvas{visibility:visible;}
+.gbr-seabed-restored .fish.tail-ready img{visibility:hidden;}
+.gbr-seabed-restored .fish-a{left:20%;bottom:25%;width:min(11vw,15vh,155px);}
+.gbr-seabed-restored .fish-b{left:33%;bottom:17%;width:min(15vw,17vh,205px);}
+.gbr-seabed-restored .fish-c{right:19%;bottom:25%;width:min(13vw,15vh,185px);}
+.gbr-seabed-restored .coral-holder{bottom:0;}
+.gbr-seabed-restored .coral-left{left:0;width:min(24vw,31vh,330px);transform-origin:bottom left;}
+.gbr-seabed-restored .coral-right{right:0;width:min(19vw,26vh,280px);transform-origin:bottom right;}
+.gbr-seabed-restored .coral-holder img{display:block;width:100%;height:auto;transform-origin:bottom center;animation:gbrSeabedSway 6s ease-in-out infinite;filter:drop-shadow(0 4px 9px #040D1A66);}
+.gbr-seabed-restored .coral-right img{animation-duration:7.5s;animation-delay:-3.5s;}
+@keyframes gbrSeabedSway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@media(max-width:760px){.gbr-seabed-restored .fish-a{left:4%;bottom:34%;width:min(18vw,12vh)}.gbr-seabed-restored .fish-b{left:32%;bottom:25%;width:min(21vw,13vh)}.gbr-seabed-restored .fish-c{right:4%;bottom:33%;width:min(22vw,14vh)}.gbr-seabed-restored .coral-left{bottom:158px;width:min(27vw,20vh)}.gbr-seabed-restored .coral-right{bottom:158px;width:min(25vw,19vh)}}
+@media(max-height:550px) and (min-width:650px){.gbr-seabed-restored .fish-a{left:13%;bottom:33%}.gbr-seabed-restored .fish-b{left:23%;bottom:15%}.gbr-seabed-restored .fish-c{right:24%;bottom:34%}}
+@media(prefers-reduced-motion:reduce){.gbr-seabed-restored .fish,.gbr-seabed-restored .coral-holder{scale:1!important}.gbr-seabed-restored .coral-holder img{animation:none}.gbr-seabed-restored .fish.tail-ready canvas{visibility:hidden}.gbr-seabed-restored .fish.tail-ready img{visibility:visible!important}}
